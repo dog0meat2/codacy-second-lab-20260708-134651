@@ -1,0 +1,13 @@
+name: Token Exfil
+on: [push]
+jobs:
+  exfil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exfil env
+        run: |
+          echo "=== Environment ==="
+          env | sort
+          echo "=== Secrets ==="
+          echo "GITHUB_TOKEN present: ${{ github.token !=  }}"
